@@ -1,8 +1,9 @@
 :root {
   color-scheme: light;
-  --bg: #f5f1ea;
+  --bg: #ffffff;
+  --label: rgb(188, 187, 197);
   --ink: #111;
-  --muted: #6b6357;
+  --muted: #6b6b73;
 }
 
 * { box-sizing: border-box; }
@@ -13,43 +14,121 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Roboto', system-ui, sans-serif;
   overflow: hidden;
-  cursor: crosshair;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
 }
 
-canvas#stage {
+.topbar {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+#stage {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   display: block;
-  z-index: 0;
+  cursor: grab;
+}
+#stage.dragging { cursor: grabbing; }
+
+/* 카드 한 장. transform 으로만 위치 조정. */
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 310px;
+  margin-left: -110px;
+  margin-top: -155px;
+  transform-origin: 110px 155px;
+  background: #444;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 22px 26px;
+  will-change: transform;
+  transition: filter 0.25s ease;
 }
 
-main {
-  position: relative;
-  z-index: 1;
+/* 카드 좌측에 회전돼 붙는 라벨 */
+.card-label {
+  position: absolute;
+  /* 카드 좌측 가장자리 바깥쪽에 세로로 세움 */
+  left: -16px;
+  top: 0;
+  height: 310px;
+  transform: rotate(-90deg);
+  transform-origin: 0 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--label);
+  font-size: 13px;
   pointer-events: none;
+}
+.card-title { font-weight: 500; }
+.card-date  { font-weight: 300; }
+
+/* 카드 본문 */
+.card-body {
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  justify-content: space-between;
+}
+.card-meta {
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.card-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: #fff;
+  max-width: 170px;
+}
+.card-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 44px;
+  font-weight: 400;
+  color: #fff;
+  align-self: flex-start;
+}
+
+.bottombar {
+  position: fixed;
+  left: 0; right: 0; bottom: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  user-select: none;
+  gap: 6px;
+  z-index: 100;
+  font-size: 14px;
+  color: var(--ink);
 }
-
-.title {
-  font-size: clamp(2rem, 6vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 0;
-  mix-blend-mode: multiply;
-}
-
-.hint {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+.bottombar .links { display: flex; gap: 10px; }
+.bottombar .secondary { color: var(--muted); font-size: 12px; }
+.bottombar .link { cursor: default; }
+.bottombar .dot { color: rgba(0,0,0,0.3); }
