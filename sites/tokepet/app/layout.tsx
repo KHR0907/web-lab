@@ -4,6 +4,7 @@ import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://tokepet.app'),
   title: 'TokePet — AI가 토큰을 쓸 때마다, 펫이 자란다',
   description:
     'Claude Code, Gemini CLI, Codex의 토큰 사용량을 먹이로 변환해 데스크탑 펫을 키우는 macOS·Windows 앱.',
